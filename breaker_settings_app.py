@@ -368,7 +368,7 @@ def classify_nodes(df: pd.DataFrame) -> dict:
 # ③  CONNECTIVITY MAPPING
 # ═════════════════════════════════════════════════════════════════════════════
 
-def build_connectivity(df: pd.DataFrame) -> tuple[dict, dict]:
+def build_connectivity(df: pd.DataFrame):
     """
     Build two adjacency maps:
     • outgoing  { from_node: [to_node, …] }   – "feeds"
@@ -931,7 +931,7 @@ def main():
                 "To":   ["MSB-A", "MSB-B", "DB-L1", "DB-L2", "LIGHT-PANEL-1",
                           "UPS-1", "MCC-1", "DB-L3", "EMERG-PANEL"],
             })
-            st.dataframe(demo, use_container_width=True)
+            st.dataframe(demo, width="stretch")
             # Download demo
             demo_buf = io.BytesIO()
             with pd.ExcelWriter(demo_buf, engine="xlsxwriter") as w:
@@ -948,7 +948,7 @@ def main():
     # ── Process Button ────────────────────────────────────────────────────
     st.markdown('<div class="section-header">② Process</div>',
                 unsafe_allow_html=True)
-    process_btn = st.button("⚡  Process File", use_container_width=False)
+    process_btn = st.button("⚡  Process File")
 
     if not process_btn:
         st.caption("Click the button above to start processing.")
@@ -1021,13 +1021,13 @@ def main():
     if show_raw:
         st.markdown('<div class="section-header">④ Cleaned Data Preview</div>',
                     unsafe_allow_html=True)
-        st.dataframe(clean_df, use_container_width=True, height=220)
+        st.dataframe(clean_df, width="stretch", height=220)
 
     if show_conn:
         st.markdown('<div class="section-header">⑤ Panel Connectivity Table</div>',
                     unsafe_allow_html=True)
         df_conn = generate_connectivity_sheet(clean_df, outgoing, incoming, classification)
-        st.dataframe(df_conn, use_container_width=True, height=280)
+        st.dataframe(df_conn, width="stretch", height=280)
 
     # ── Network Diagram ───────────────────────────────────────────────────
     st.markdown('<div class="section-header">⑥ Network Topology Block Diagram</div>',
@@ -1047,7 +1047,7 @@ def main():
         fig = draw_network_graph(G, classification)
 
     st.markdown('<div class="diagram-container">', unsafe_allow_html=True)
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig)
     st.markdown('</div>', unsafe_allow_html=True)
 
     # ── Build Excel output ────────────────────────────────────────────────
@@ -1096,7 +1096,7 @@ def main():
     }
     for label, df in sheets.items():
         with st.expander(label, expanded=False):
-            st.dataframe(df, use_container_width=True, height=220)
+            st.dataframe(df, width="stretch", height=220)
 
     # ── Footer ────────────────────────────────────────────────────────────
     st.markdown("---")
